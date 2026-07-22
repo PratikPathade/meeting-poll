@@ -8,134 +8,31 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --paper:#F5F6F4;
-    --surface:#FFFFFF;
-    --ink:#14171F;
-    --slate:#5B6472;
-    --line:#E1E4E1;
-    --accent:#2C6E63;
-    --accent-dim:#DCEAE7;
-    --gold:#E8A33D;
-    --gold-dim:#FBEEDA;
-    --danger:#C1443C;
-    --radius:10px;
+    --paper:#F5F6F4; --surface:#FFFFFF; --ink:#14171F; --slate:#5B6472;
+    --line:#E1E4E1; --accent:#2C6E63; --accent-dim:#DCEAE7;
+    --gold:#E8A33D; --gold-dim:#FBEEDA; --danger:#C1443C; --radius:10px;
   }
   *{box-sizing:border-box;}
   html,body{margin:0;padding:0;}
-  body{
-    background:var(--paper);
-    color:var(--ink);
-    font-family:'Inter',sans-serif;
-    min-height:100vh;
-    -webkit-font-smoothing:antialiased;
-  }
+  body{background:var(--paper);color:var(--ink);font-family:'Inter',sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased;}
   .wrap{max-width:760px;margin:0 auto;padding:40px 20px 80px;}
-  .eyebrow{
-    font-family:'JetBrains Mono',monospace;
-    font-size:11px;
-    letter-spacing:.14em;
-    text-transform:uppercase;
-    color:var(--accent);
-    font-weight:600;
-    display:flex;
-    align-items:center;
-    gap:8px;
-    margin-bottom:10px;
-  }
-  .eyebrow::before{
-    content:"";
-    width:6px;height:6px;border-radius:50%;
-    background:var(--accent);
-    display:inline-block;
-  }
-  h1{
-    font-family:'Space Grotesk',sans-serif;
-    font-weight:700;
-    font-size:32px;
-    line-height:1.15;
-    margin:0 0 8px;
-    letter-spacing:-0.01em;
-  }
+  .eyebrow{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600;display:flex;align-items:center;gap:8px;margin-bottom:10px;}
+  .eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);display:inline-block;}
+  h1{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:32px;line-height:1.15;margin:0 0 8px;letter-spacing:-0.01em;}
   .sub{color:var(--slate);font-size:15px;line-height:1.5;margin:0 0 28px;max-width:56ch;}
-  .card{
-    background:var(--surface);
-    border:1px solid var(--line);
-    border-radius:var(--radius);
-    padding:24px;
-    margin-bottom:16px;
-  }
-  label{
-    display:block;
-    font-size:12px;
-    font-weight:600;
-    color:var(--slate);
-    text-transform:uppercase;
-    letter-spacing:.05em;
-    margin-bottom:6px;
-  }
-  input[type=text], input[type=date], input[type=time], textarea{
-    width:100%;
-    font-family:'Inter',sans-serif;
-    font-size:15px;
-    padding:11px 12px;
-    border:1.5px solid var(--line);
-    border-radius:8px;
-    background:var(--paper);
-    color:var(--ink);
-    outline:none;
-    transition:border-color .15s;
-  }
-  input[type=text]:focus, input[type=date]:focus, input[type=time]:focus, textarea:focus{
-    border-color:var(--accent);
-  }
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-bottom:16px;}
+  label{display:block;font-size:12px;font-weight:600;color:var(--slate);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px;}
+  input[type=text], input[type=date], input[type=time], textarea{width:100%;font-family:'Inter',sans-serif;font-size:15px;padding:11px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);outline:none;transition:border-color .15s;}
+  input[type=text]:focus, input[type=date]:focus, input[type=time]:focus, textarea:focus{border-color:var(--accent);}
   textarea{resize:vertical;min-height:60px;font-family:'Inter',sans-serif;}
   .field{margin-bottom:18px;}
-  .row{display:flex;gap:10px;}
-  .row > *{flex:1;}
-  .slot-row{
-    display:flex;
-    gap:10px;
-    align-items:flex-end;
-    padding:14px;
-    background:var(--paper);
-    border:1px solid var(--line);
-    border-radius:8px;
-    margin-bottom:10px;
-  }
-  .slot-row .field{margin-bottom:0;flex:1;}
-  .slot-row .field.narrow{flex:0 0 110px;}
-  .icon-btn{
-    background:none;
-    border:1.5px solid var(--line);
-    border-radius:8px;
-    width:42px;height:42px;
-    display:flex;align-items:center;justify-content:center;
-    cursor:pointer;
-    color:var(--danger);
-    font-size:18px;
-    flex:0 0 42px;
-    transition:background .15s, border-color .15s;
-  }
+  .slot-row{display:flex;gap:10px;align-items:flex-end;padding:14px;background:var(--paper);border:1px solid var(--line);border-radius:8px;margin-bottom:10px;flex-wrap:wrap;}
+  .slot-row .field{margin-bottom:0;flex:1;min-width:110px;}
+  .icon-btn{background:none;border:1.5px solid var(--line);border-radius:8px;width:42px;height:42px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--danger);font-size:18px;flex:0 0 42px;transition:background .15s, border-color .15s;}
   .icon-btn:hover{background:#FBEBEA;border-color:var(--danger);}
-  .add-slot{
-    display:flex;align-items:center;gap:8px;
-    background:none;border:1.5px dashed var(--line);
-    color:var(--accent);font-weight:600;font-size:14px;
-    padding:12px;border-radius:8px;width:100%;cursor:pointer;
-    font-family:'Inter',sans-serif;
-    transition:border-color .15s, background .15s;
-  }
+  .add-slot{display:flex;align-items:center;gap:8px;background:none;border:1.5px dashed var(--line);color:var(--accent);font-weight:600;font-size:14px;padding:12px;border-radius:8px;width:100%;cursor:pointer;font-family:'Inter',sans-serif;transition:border-color .15s, background .15s;}
   .add-slot:hover{border-color:var(--accent);background:var(--accent-dim);}
-  .btn{
-    font-family:'Inter',sans-serif;
-    font-weight:600;
-    font-size:14.5px;
-    padding:12px 22px;
-    border-radius:8px;
-    border:none;
-    cursor:pointer;
-    transition:transform .1s, opacity .15s;
-  }
+  .btn{font-family:'Inter',sans-serif;font-weight:600;font-size:14.5px;padding:12px 22px;border-radius:8px;border:none;cursor:pointer;transition:transform .1s, opacity .15s;}
   .btn:active{transform:scale(.98);}
   .btn-primary{background:var(--ink);color:#fff;}
   .btn-primary:hover{opacity:.88;}
@@ -144,194 +41,131 @@
   .btn-ghost:hover{border-color:var(--slate);color:var(--ink);}
   .btn-danger-text{background:none;border:none;color:var(--danger);font-size:13px;font-weight:600;cursor:pointer;text-decoration:underline;padding:4px;}
   .tabs{display:flex;gap:6px;margin-bottom:18px;border-bottom:1px solid var(--line);}
-  .tab{
-    font-family:'Inter',sans-serif;
-    font-weight:600;font-size:14px;
-    padding:11px 4px;margin-right:22px;
-    background:none;border:none;cursor:pointer;
-    color:var(--slate);
-    border-bottom:2px solid transparent;
-    margin-bottom:-1px;
-  }
+  .tab{font-family:'Inter',sans-serif;font-weight:600;font-size:14px;padding:11px 4px;margin-right:22px;background:none;border:none;cursor:pointer;color:var(--slate);border-bottom:2px solid transparent;margin-bottom:-1px;}
   .tab.active{color:var(--ink);border-bottom-color:var(--accent);}
-  .slot-toggle{
-    display:flex;align-items:center;justify-content:space-between;
-    padding:14px 16px;
-    border:1.5px solid var(--line);
-    border-radius:8px;
-    margin-bottom:8px;
-    cursor:pointer;
-    transition:border-color .15s, background .15s;
-    user-select:none;
-  }
+  .slot-toggle{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border:1.5px solid var(--line);border-radius:8px;margin-bottom:8px;cursor:pointer;transition:border-color .15s, background .15s;user-select:none;}
   .slot-toggle:hover{border-color:var(--accent);}
   .slot-toggle.checked{border-color:var(--accent);background:var(--accent-dim);}
   .slot-text .date{font-weight:600;font-size:14.5px;}
   .slot-text .time{font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--slate);margin-top:2px;}
-  .checkmark{
-    width:22px;height:22px;border-radius:6px;
-    border:1.5px solid var(--line);
-    display:flex;align-items:center;justify-content:center;
-    flex:0 0 22px;
-    background:#fff;
-    transition:background .15s, border-color .15s;
-  }
+  .checkmark{width:22px;height:22px;border-radius:6px;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;flex:0 0 22px;background:#fff;transition:background .15s, border-color .15s;}
   .slot-toggle.checked .checkmark{background:var(--accent);border-color:var(--accent);}
   .checkmark svg{opacity:0;transition:opacity .1s;}
   .slot-toggle.checked .checkmark svg{opacity:1;}
   table.grid{width:100%;border-collapse:collapse;font-size:13.5px;}
-  table.grid th, table.grid td{
-    border:1px solid var(--line);
-    padding:10px 8px;
-    text-align:center;
-  }
-  table.grid thead th{
-    background:var(--paper);
-    font-family:'JetBrains Mono',monospace;
-    font-weight:600;
-    font-size:11.5px;
-    color:var(--ink);
-    vertical-align:bottom;
-  }
+  table.grid th, table.grid td{border:1px solid var(--line);padding:10px 8px;text-align:center;}
+  table.grid thead th{background:var(--paper);font-family:'JetBrains Mono',monospace;font-weight:600;font-size:11.5px;color:var(--ink);vertical-align:bottom;}
   table.grid thead th .d{display:block;font-size:12.5px;font-weight:700;}
   table.grid thead th .t{display:block;color:var(--slate);margin-top:2px;}
-  table.grid td.name-cell{
-    text-align:left;font-weight:600;font-family:'Inter',sans-serif;
-    background:var(--paper);white-space:nowrap;
-  }
+  table.grid td.name-cell{text-align:left;font-weight:600;font-family:'Inter',sans-serif;background:var(--paper);white-space:nowrap;}
   table.grid td.yes{background:var(--accent-dim);color:var(--accent);font-weight:700;}
-  table.grid tfoot td{
-    font-family:'JetBrains Mono',monospace;
-    font-weight:700;background:var(--surface);
-  }
-  table.grid tfoot td.best{background:var(--gold-dim);color:#8a5c14;position:relative;}
-  .ribbon{
-    display:inline-block;font-size:9.5px;font-weight:700;
-    background:var(--gold);color:#fff;padding:2px 6px;border-radius:4px;
-    margin-bottom:4px;letter-spacing:.03em;
-  }
-  .empty{
-    text-align:center;padding:40px 20px;color:var(--slate);font-size:14px;
-  }
-  .banner{
-    background:var(--accent-dim);color:var(--accent);
-    border-radius:8px;padding:12px 14px;font-size:13.5px;font-weight:500;
-    margin-bottom:16px;display:flex;align-items:center;gap:8px;
-  }
+  table.grid tfoot td{font-family:'JetBrains Mono',monospace;font-weight:700;background:var(--surface);}
+  table.grid tfoot td.best{background:var(--gold-dim);color:#8a5c14;}
+  .ribbon{display:inline-block;font-size:9.5px;font-weight:700;background:var(--gold);color:#fff;padding:2px 6px;border-radius:4px;margin-bottom:4px;letter-spacing:.03em;}
+  .empty{text-align:center;padding:40px 20px;color:var(--slate);font-size:14px;}
+  .banner{background:var(--accent-dim);color:var(--accent);border-radius:8px;padding:12px 14px;font-size:13.5px;font-weight:500;margin-bottom:16px;display:flex;align-items:center;gap:8px;}
   .banner.error{background:#FBEBEA;color:var(--danger);}
-  .footer-note{
-    margin-top:22px;font-size:12.5px;color:var(--slate);line-height:1.6;
-    border-top:1px solid var(--line);padding-top:16px;
-  }
-  .spinner{
-    width:20px;height:20px;border:2.5px solid var(--line);
-    border-top-color:var(--accent);border-radius:50%;
-    animation:spin .7s linear infinite;margin:60px auto;
-  }
+  .footer-note{margin-top:22px;font-size:12.5px;color:var(--slate);line-height:1.6;border-top:1px solid var(--line);padding-top:16px;}
+  .spinner{width:20px;height:20px;border:2.5px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:spin .7s linear infinite;margin:60px auto;}
   @keyframes spin{to{transform:rotate(360deg);}}
   .table-scroll{overflow-x:auto;}
   .actions-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;}
-  @media(max-width:520px){
-    h1{font-size:26px;}
-    .slot-row{flex-wrap:wrap;}
-    .slot-row .field.narrow{flex:1 1 100px;}
-  }
+  .link-box{display:flex;gap:8px;align-items:center;background:var(--paper);border:1.5px solid var(--line);border-radius:8px;padding:12px;font-family:'JetBrains Mono',monospace;font-size:13px;word-break:break-all;}
+  @media(max-width:520px){h1{font-size:26px;}}
 </style>
 </head>
 <body>
-<div class="wrap" id="app">
-  <div class="spinner"></div>
-</div>
+<div class="wrap" id="app"><div class="spinner"></div></div>
 
 <script>
 (function(){
+  // ---- Config: free, key-less JSON storage backend (no login for anyone) ----
+  const API_BASE = 'https://api.jsonstorage.net/v1/json';
+
   const app = document.getElementById('app');
+  const params = new URLSearchParams(window.location.search);
+  let u = params.get('u');
+  let i = params.get('i');
+
   let poll = null;
-  let responses = [];
-  let view = 'loading'; // loading | build | main
+  let view = 'loading';
   let activeTab = 'respond';
   let builderSlots = [];
   let error = '';
-  let myName = '';
+  let myName = localStorage.getItem('poll-my-name') || '';
   let mySelections = new Set();
   let submitting = false;
   let submitted = false;
+  let createdLink = '';
 
-  function slugify(name){
-    let s = name.trim().toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60);
-    return s || 'guest-' + Math.random().toString(36).slice(2,8);
+  function newSlot(){ return {id:'slot-'+Math.random().toString(36).slice(2,9), date:'', start:'', end:''}; }
+  function fmtDate(iso){ if(!iso) return ''; const d=new Date(iso+'T00:00:00'); return d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'}); }
+  function fmtTime(t){ if(!t) return ''; const [h,m]=t.split(':').map(Number); const ampm=h>=12?'PM':'AM'; const h12=h%12===0?12:h%12; return `${h12}:${String(m).padStart(2,'0')}${ampm}`; }
+  function escapeHtml(str){ const d=document.createElement('div'); d.textContent=str||''; return d.innerHTML; }
+  function dataUrl(){ return `${API_BASE}/${u}/${i}`; }
+
+  async function fetchPoll(){
+    const res = await fetch(dataUrl());
+    if(!res.ok) throw new Error('not found');
+    return await res.json();
   }
-
-  function fmtDate(iso){
-    if(!iso) return '';
-    const d = new Date(iso + 'T00:00:00');
-    return d.toLocaleDateString(undefined,{weekday:'short', month:'short', day:'numeric'});
-  }
-
-  function fmtTime(t){
-    if(!t) return '';
-    const [h,m] = t.split(':').map(Number);
-    const ampm = h>=12?'PM':'AM';
-    const h12 = h%12===0?12:h%12;
-    return `${h12}:${String(m).padStart(2,'0')}${ampm}`;
+  async function savePoll(data){
+    const res = await fetch(dataUrl(), {
+      method:'PUT',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify(data)
+    });
+    if(!res.ok) throw new Error('save failed');
   }
 
   async function init(){
-    try{
-      const res = await window.storage.get('poll', true);
-      if(res && res.value){
-        poll = JSON.parse(res.value);
-        await loadResponses();
+    if(u && i){
+      try{
+        poll = await fetchPoll();
         view = 'main';
-      } else {
+      }catch(e){
+        error = "Couldn't load that poll — the link may be wrong or the poll may have expired.";
         view = 'build';
         builderSlots = [newSlot(), newSlot()];
       }
-    } catch(e){
+    } else {
       view = 'build';
       builderSlots = [newSlot(), newSlot()];
     }
     render();
   }
 
-  async function loadResponses(){
-    try{
-      const listRes = await window.storage.list('response:', true);
-      const keys = (listRes && listRes.keys) ? listRes.keys : [];
-      const items = [];
-      for(const k of keys){
-        try{
-          const r = await window.storage.get(k, true);
-          if(r && r.value) items.push(JSON.parse(r.value));
-        }catch(e){}
-      }
-      items.sort((a,b)=> (a.submittedAt||0) - (b.submittedAt||0));
-      responses = items;
-    }catch(e){
-      responses = [];
-    }
-  }
-
-  function newSlot(){
-    return {id: 'slot-'+Math.random().toString(36).slice(2,9), date:'', start:'', end:''};
-  }
-
   // ---------- Builder ----------
   function renderBuild(){
-    const slotsHtml = builderSlots.map((s,i)=>`
-      <div class="slot-row" data-idx="${i}">
-        <div class="field narrow">
-          <label>Date</label>
-          <input type="date" class="slot-date" value="${s.date}">
+    if(createdLink){
+      app.innerHTML = `
+        <div class="eyebrow">Poll created</div>
+        <h1>Your poll is ready</h1>
+        <p class="sub">Share this link with your invitees. Anyone with the link can respond — no account needed on their end.</p>
+        <div class="card">
+          <label>Poll link</label>
+          <div class="link-box"><span id="link-text">${createdLink}</span></div>
+          <div class="actions-row">
+            <button class="btn btn-primary" id="copy-link">Copy link</button>
+            <button class="btn btn-ghost" id="open-poll">Open poll</button>
+          </div>
         </div>
-        <div class="field narrow">
-          <label>Start</label>
-          <input type="time" class="slot-start" value="${s.start}">
-        </div>
-        <div class="field narrow">
-          <label>End</label>
-          <input type="time" class="slot-end" value="${s.end}">
-        </div>
+      `;
+      document.getElementById('copy-link').onclick = ()=>{
+        navigator.clipboard.writeText(createdLink).then(()=>{
+          const b = document.getElementById('copy-link'); b.textContent='Copied!';
+          setTimeout(()=>{ b.textContent='Copy link'; }, 1500);
+        });
+      };
+      document.getElementById('open-poll').onclick = ()=>{ window.location.href = createdLink; };
+      return;
+    }
+
+    const slotsHtml = builderSlots.map((s,idx)=>`
+      <div class="slot-row" data-idx="${idx}">
+        <div class="field"><label>Date</label><input type="date" class="slot-date" value="${s.date}"></div>
+        <div class="field"><label>Start</label><input type="time" class="slot-start" value="${s.start}"></div>
+        <div class="field"><label>End</label><input type="time" class="slot-end" value="${s.end}"></div>
         <button class="icon-btn remove-slot" title="Remove">&times;</button>
       </div>
     `).join('');
@@ -339,31 +173,19 @@
     app.innerHTML = `
       <div class="eyebrow">New poll</div>
       <h1>Set up a meeting poll</h1>
-      <p class="sub">Add a few candidate times. Once you create the poll, share this page's link with your invitees — they'll check off what works and you'll see the results live.</p>
+      <p class="sub">Add a few candidate times, then create the poll. You'll get a link to send anyone — no login required for them.</p>
       ${error ? `<div class="banner error">${error}</div>` : ''}
       <div class="card">
-        <div class="field">
-          <label>Poll title</label>
-          <input type="text" id="poll-title" placeholder="e.g. Q3 planning sync" value="${poll && poll.title ? poll.title : ''}">
-        </div>
-        <div class="field">
-          <label>Note (optional)</label>
-          <textarea id="poll-note" placeholder="Location, video call link, agenda...">${poll && poll.note ? poll.note : ''}</textarea>
-        </div>
+        <div class="field"><label>Poll title</label><input type="text" id="poll-title" placeholder="e.g. Q3 planning sync"></div>
+        <div class="field"><label>Note (optional)</label><textarea id="poll-note" placeholder="Location, video call link, agenda..."></textarea></div>
         <label>Candidate times</label>
         <div id="slots-container">${slotsHtml}</div>
         <button class="add-slot" id="add-slot">+ Add another time option</button>
       </div>
-      <div class="actions-row">
-        <button class="btn btn-primary" id="create-poll">Create poll</button>
-      </div>
+      <div class="actions-row"><button class="btn btn-primary" id="create-poll">Create poll</button></div>
     `;
 
-    document.getElementById('add-slot').onclick = ()=>{
-      syncBuilderFromDom();
-      builderSlots.push(newSlot());
-      renderBuild();
-    };
+    document.getElementById('add-slot').onclick = ()=>{ syncBuilderFromDom(); builderSlots.push(newSlot()); renderBuild(); };
     document.getElementById('create-poll').onclick = onCreatePoll;
     app.querySelectorAll('.remove-slot').forEach(btn=>{
       btn.onclick = (e)=>{
@@ -376,11 +198,10 @@
   }
 
   function syncBuilderFromDom(){
-    const rows = app.querySelectorAll('.slot-row');
-    rows.forEach((row,i)=>{
-      builderSlots[i].date = row.querySelector('.slot-date').value;
-      builderSlots[i].start = row.querySelector('.slot-start').value;
-      builderSlots[i].end = row.querySelector('.slot-end').value;
+    app.querySelectorAll('.slot-row').forEach((row,idx)=>{
+      builderSlots[idx].date = row.querySelector('.slot-date').value;
+      builderSlots[idx].start = row.querySelector('.slot-start').value;
+      builderSlots[idx].end = row.querySelector('.slot-end').value;
     });
   }
 
@@ -389,25 +210,40 @@
     const title = document.getElementById('poll-title').value.trim();
     const note = document.getElementById('poll-note').value.trim();
     const validSlots = builderSlots.filter(s=>s.date && s.start);
-    if(!title){ error = 'Give your poll a title.'; renderBuild(); return; }
-    if(validSlots.length < 1){ error = 'Add at least one date and start time.'; renderBuild(); return; }
+    if(!title){ error='Give your poll a title.'; renderBuild(); return; }
+    if(validSlots.length < 1){ error='Add at least one date and start time.'; renderBuild(); return; }
     error = '';
     const btn = document.getElementById('create-poll');
     btn.disabled = true; btn.textContent = 'Creating…';
+
     const pollData = {
       title, note,
       slots: validSlots.map(s=>({id:s.id, date:s.date, start:s.start, end:s.end})),
+      responses: [],
       createdAt: Date.now()
     };
+    const namespace = 'poll-' + Math.random().toString(36).slice(2,10) + Date.now().toString(36);
+
     try{
-      await window.storage.set('poll', JSON.stringify(pollData), true);
+      const res = await fetch(`${API_BASE}/${namespace}`, {
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body: JSON.stringify(pollData)
+      });
+      if(!res.ok) throw new Error('create failed');
+      const body = await res.json();
+      const uri = body.uri;
+      const itemId = uri.split('/').pop();
+      u = namespace; i = itemId;
       poll = pollData;
-      responses = [];
-      view = 'main';
-      activeTab = 'respond';
-      render();
+
+      const url = new URL(window.location.href);
+      url.search = `?u=${encodeURIComponent(u)}&i=${encodeURIComponent(i)}`;
+      createdLink = url.toString();
+      renderBuild();
     }catch(e){
-      error = 'Could not save the poll. Please try again.';
+      error = 'Could not create the poll. Please check your connection and try again.';
+      btn.disabled = false; btn.textContent = 'Create poll';
       renderBuild();
     }
   }
@@ -420,82 +256,19 @@
       ${poll.note ? `<p class="sub">${escapeHtml(poll.note)}</p>` : ''}
       <div class="tabs">
         <button class="tab ${activeTab==='respond'?'active':''}" id="tab-respond">Respond</button>
-        <button class="tab ${activeTab==='results'?'active':''}" id="tab-results">Results ${responses.length ? `(${responses.length})` : ''}</button>
+        <button class="tab ${activeTab==='results'?'active':''}" id="tab-results">Results ${poll.responses.length ? `(${poll.responses.length})` : ''}</button>
       </div>
       <div id="tab-body"></div>
-      <div class="footer-note">
-        Anyone with this link can respond or view results. To start over,
-        <button class="btn-danger-text" id="reset-poll">delete this poll and all responses</button>.
-      </div>
+      <div class="footer-note">Anyone with this link can respond or view results. Bookmark it to check back on results later.</div>
     `;
     document.getElementById('tab-respond').onclick = ()=>{ activeTab='respond'; render(); };
-    document.getElementById('tab-results').onclick = async ()=>{ activeTab='results'; await loadResponses(); render(); };
-    document.getElementById('reset-poll').onclick = onResetPoll;
-
+    document.getElementById('tab-results').onclick = async ()=>{
+      activeTab='results';
+      try{ poll = await fetchPoll(); }catch(e){}
+      render();
+    };
     if(activeTab === 'respond') renderRespond();
     else renderResults();
-  }
-
-  function renderRespond(){
-    const body = document.getElementById('tab-body');
-    if(submitted){
-      body.innerHTML = `
-        <div class="banner">✓ Thanks ${escapeHtml(myName)} — your availability was saved. You can update it anytime by re-entering your name.</div>
-        <div class="card">
-          ${slotsHtml(true)}
-        </div>
-        <div class="actions-row">
-          <button class="btn btn-primary" id="see-results">See results</button>
-          <button class="btn btn-ghost" id="edit-response">Edit my response</button>
-        </div>
-      `;
-      document.getElementById('see-results').onclick = async ()=>{ activeTab='results'; await loadResponses(); render(); };
-      document.getElementById('edit-response').onclick = ()=>{ submitted = false; renderRespond(); };
-      return;
-    }
-
-    body.innerHTML = `
-      <div class="card">
-        <div class="field">
-          <label>Your name</label>
-          <input type="text" id="my-name" placeholder="e.g. Jamie Lund" value="${escapeHtml(myName)}">
-        </div>
-        <label>Select every time that works for you</label>
-        <div id="slot-list">${slotsHtml(false)}</div>
-        <div class="actions-row">
-          <button class="btn btn-primary" id="submit-response" ${submitting?'disabled':''}>${submitting?'Saving…':'Submit availability'}</button>
-        </div>
-        ${error ? `<div class="banner error" style="margin-top:14px;">${error}</div>` : ''}
-      </div>
-    `;
-
-    const nameInput = document.getElementById('my-name');
-    nameInput.oninput = (e)=>{ myName = e.target.value; };
-    nameInput.onblur = async ()=>{
-      if(!myName.trim()) return;
-      const slug = slugify(myName);
-      try{
-        const r = await window.storage.get('response:'+slug, true);
-        if(r && r.value){
-          const data = JSON.parse(r.value);
-          mySelections = new Set(data.selections || []);
-          renderRespond();
-        }
-      }catch(e){ /* no prior response, fine */ }
-    };
-
-    app.querySelectorAll('.slot-toggle').forEach(el=>{
-      el.onclick = ()=>{
-        const id = el.dataset.id;
-        if(mySelections.has(id)) mySelections.delete(id);
-        else mySelections.add(id);
-        renderRespond();
-        document.getElementById('my-name').focus();
-        document.getElementById('my-name').setSelectionRange(myName.length, myName.length);
-      };
-    });
-
-    document.getElementById('submit-response').onclick = onSubmitResponse;
   }
 
   function slotsHtml(readonly){
@@ -507,26 +280,75 @@
             <div class="date">${fmtDate(s.date)}</div>
             <div class="time">${fmtTime(s.start)}${s.end ? ' – ' + fmtTime(s.end) : ''}</div>
           </div>
-          <div class="checkmark">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </div>
-        </div>
-      `;
+          <div class="checkmark"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </div>`;
     }).join('');
   }
 
+  function renderRespond(){
+    const body = document.getElementById('tab-body');
+    if(submitted){
+      body.innerHTML = `
+        <div class="banner">✓ Thanks ${escapeHtml(myName)} — your availability was saved. You can update it anytime by opening this link again.</div>
+        <div class="card">${slotsHtml(true)}</div>
+        <div class="actions-row">
+          <button class="btn btn-primary" id="see-results">See results</button>
+          <button class="btn btn-ghost" id="edit-response">Edit my response</button>
+        </div>
+      `;
+      document.getElementById('see-results').onclick = async ()=>{ activeTab='results'; try{poll=await fetchPoll();}catch(e){} render(); };
+      document.getElementById('edit-response').onclick = ()=>{ submitted=false; renderRespond(); };
+      return;
+    }
+
+    body.innerHTML = `
+      <div class="card">
+        <div class="field"><label>Your name</label><input type="text" id="my-name" placeholder="e.g. Jamie Lund" value="${escapeHtml(myName)}"></div>
+        <label>Select every time that works for you</label>
+        <div id="slot-list">${slotsHtml(false)}</div>
+        <div class="actions-row">
+          <button class="btn btn-primary" id="submit-response" ${submitting?'disabled':''}>${submitting?'Saving…':'Submit availability'}</button>
+        </div>
+        ${error ? `<div class="banner error" style="margin-top:14px;">${error}</div>` : ''}
+      </div>
+    `;
+
+    const nameInput = document.getElementById('my-name');
+    nameInput.oninput = (e)=>{ myName = e.target.value; };
+    nameInput.onblur = ()=>{
+      if(!myName.trim()) return;
+      const existing = (poll.responses||[]).find(r => r.name.trim().toLowerCase() === myName.trim().toLowerCase());
+      if(existing){ mySelections = new Set(existing.selections || []); renderRespond(); }
+    };
+
+    app.querySelectorAll('.slot-toggle').forEach(el=>{
+      el.onclick = ()=>{
+        const id = el.dataset.id;
+        if(mySelections.has(id)) mySelections.delete(id); else mySelections.add(id);
+        renderRespond();
+      };
+    });
+
+    document.getElementById('submit-response').onclick = onSubmitResponse;
+  }
+
   async function onSubmitResponse(){
-    if(!myName.trim()){ error = 'Enter your name so people know it was you.'; renderRespond(); return; }
+    if(!myName.trim()){ error='Enter your name so people know it was you.'; renderRespond(); return; }
     error = '';
     submitting = true;
     renderRespond();
-    const slug = slugify(myName);
-    const data = { name: myName.trim(), selections: Array.from(mySelections), submittedAt: Date.now() };
     try{
-      await window.storage.set('response:'+slug, JSON.stringify(data), true);
+      const fresh = await fetchPoll();
+      const name = myName.trim();
+      const selections = Array.from(mySelections);
+      const idx = (fresh.responses||[]).findIndex(r => r.name.trim().toLowerCase() === name.toLowerCase());
+      if(idx >= 0) fresh.responses[idx] = { name, selections, submittedAt: Date.now() };
+      else fresh.responses = [...(fresh.responses||[]), { name, selections, submittedAt: Date.now() }];
+      await savePoll(fresh);
+      poll = fresh;
+      localStorage.setItem('poll-my-name', name);
       submitting = false;
       submitted = true;
-      await loadResponses();
       renderRespond();
     }catch(e){
       submitting = false;
@@ -537,6 +359,7 @@
 
   function renderResults(){
     const body = document.getElementById('tab-body');
+    const responses = poll.responses || [];
     if(!responses.length){
       body.innerHTML = `<div class="card"><div class="empty">No responses yet. Share this page's link — replies will show up here automatically.</div></div>`;
       return;
@@ -544,12 +367,8 @@
     const counts = poll.slots.map(s => responses.filter(r => (r.selections||[]).includes(s.id)).length);
     const maxCount = Math.max(...counts);
 
-    const headerCells = poll.slots.map((s,i)=>`
-      <th>
-        ${counts[i]===maxCount && maxCount>0 ? '<span class="ribbon">BEST</span><br>' : ''}
-        <span class="d">${fmtDate(s.date)}</span>
-        <span class="t">${fmtTime(s.start)}${s.end ? '–'+fmtTime(s.end):''}</span>
-      </th>
+    const headerCells = poll.slots.map((s,idx)=>`
+      <th>${counts[idx]===maxCount && maxCount>0 ? '<span class="ribbon">BEST</span><br>' : ''}<span class="d">${fmtDate(s.date)}</span><span class="t">${fmtTime(s.start)}${s.end?'–'+fmtTime(s.end):''}</span></th>
     `).join('');
 
     const rows = responses.map(r=>{
@@ -560,7 +379,7 @@
       return `<tr><td class="name-cell">${escapeHtml(r.name)}</td>${cells}</tr>`;
     }).join('');
 
-    const footCells = counts.map((c,i)=>`<td class="${c===maxCount && maxCount>0 ? 'best':''}">${c}/${responses.length}</td>`).join('');
+    const footCells = counts.map(c=>`<td class="${c===maxCount && maxCount>0?'best':''}">${c}/${responses.length}</td>`).join('');
 
     body.innerHTML = `
       <div class="card">
@@ -571,53 +390,22 @@
             <tfoot><tr><td>Available</td>${footCells}</tr></tfoot>
           </table>
         </div>
-        <div class="actions-row">
-          <button class="btn btn-ghost" id="copy-summary">Copy summary</button>
-        </div>
+        <div class="actions-row"><button class="btn btn-ghost" id="copy-summary">Copy summary</button></div>
       </div>
     `;
     document.getElementById('copy-summary').onclick = ()=>{
       let text = `${poll.title}\n\n`;
-      poll.slots.forEach((s,i)=>{
-        text += `${fmtDate(s.date)} ${fmtTime(s.start)}${s.end?'–'+fmtTime(s.end):''} — ${counts[i]}/${responses.length} available\n`;
-      });
+      poll.slots.forEach((s,idx)=>{ text += `${fmtDate(s.date)} ${fmtTime(s.start)}${s.end?'–'+fmtTime(s.end):''} — ${counts[idx]}/${responses.length} available\n`; });
       text += `\nResponses:\n`;
       responses.forEach(r=>{
         const names = poll.slots.filter(s=>(r.selections||[]).includes(s.id)).map(s=>fmtDate(s.date)+' '+fmtTime(s.start));
         text += `${r.name}: ${names.join(', ') || '—'}\n`;
       });
       navigator.clipboard.writeText(text).then(()=>{
-        const b = document.getElementById('copy-summary');
-        b.textContent = 'Copied!';
-        setTimeout(()=>{ b.textContent = 'Copy summary'; }, 1500);
+        const b = document.getElementById('copy-summary'); b.textContent='Copied!';
+        setTimeout(()=>{ b.textContent='Copy summary'; }, 1500);
       });
     };
-  }
-
-  async function onResetPoll(){
-    if(!confirm('This deletes the poll and every response for everyone. Continue?')) return;
-    try{
-      const listRes = await window.storage.list('response:', true);
-      const keys = (listRes && listRes.keys) ? listRes.keys : [];
-      for(const k of keys){
-        try{ await window.storage.delete(k, true); }catch(e){}
-      }
-      await window.storage.delete('poll', true);
-    }catch(e){}
-    poll = null;
-    responses = [];
-    mySelections = new Set();
-    myName = '';
-    submitted = false;
-    view = 'build';
-    builderSlots = [newSlot(), newSlot()];
-    render();
-  }
-
-  function escapeHtml(str){
-    const d = document.createElement('div');
-    d.textContent = str || '';
-    return d.innerHTML;
   }
 
   function render(){
