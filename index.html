@@ -222,19 +222,19 @@
       responses: [],
       createdAt: Date.now()
     };
-    const namespace = 'poll-' + Math.random().toString(36).slice(2,10) + Date.now().toString(36);
-
     try{
-      const res = await fetch(`${API_BASE}/${namespace}`, {
+      const res = await fetch(API_BASE, {
         method:'POST',
         headers:{'Content-Type':'application/json'},
         body: JSON.stringify(pollData)
       });
-      if(!res.ok) throw new Error('create failed');
+      if(!res.ok) throw new Error('create failed: ' + res.status);
       const body = await res.json();
       const uri = body.uri;
-      const itemId = uri.split('/').pop();
-      u = namespace; i = itemId;
+      const parts = uri.split('/').filter(Boolean);
+      const itemId = parts.pop();
+      const userId = parts.pop();
+      u = userId; i = itemId;
       poll = pollData;
 
       const url = new URL(window.location.href);
@@ -242,7 +242,8 @@
       createdLink = url.toString();
       renderBuild();
     }catch(e){
-      error = 'Could not create the poll. Please check your connection and try again.';
+      console.error('Create poll failed:', e);
+      error = 'Could not create the poll (' + (e && e.message ? e.message : 'unknown error') + '). Please try again.';
       btn.disabled = false; btn.textContent = 'Create poll';
       renderBuild();
     }
