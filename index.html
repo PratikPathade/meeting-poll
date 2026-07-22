@@ -219,7 +219,7 @@
   }
 
   async function onCreatePoll(){
-    if(!JSONBIN_KEY || JSONBIN_KEY === 'PASTE_YOUR_JSONBIN_MASTER_KEY_HERE'){
+    if(!JSONBIN_KEY || JSONBIN_KEY === '$2a$10$ZX6r2z2fp56MgUA6jmKwp.A1kf1yPc3T1vHmEWSxXm3aOYjp5nG6u'){
       error = 'This poll app needs a free jsonbin.io API key pasted into the code first — see the README.';
       renderBuild();
       return;
