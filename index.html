@@ -79,13 +79,17 @@
 
 <script>
 (function(){
-  // ---- Config: free, key-less JSON storage backend (no login for anyone) ----
-  const API_BASE = 'https://api.jsonstorage.net/v1/json';
+  // ---- Config: JSON storage backend ----
+  // Get a free Master Key at https://jsonbin.io (sign up, no card needed),
+  // then paste it below. This key is only used by YOU to create/update polls
+  // in your browser — the people you send the link to never see it and never
+  // need an account of any kind.
+  const JSONBIN_KEY = '$2a$10$ZX6r2z2fp56MgUA6jmKwp.A1kf1yPc3T1vHmEWSxXm3aOYjp5nG6u';
+  const API_BASE = 'https://api.jsonbin.io/v3/b';
 
   const app = document.getElementById('app');
   const params = new URLSearchParams(window.location.search);
-  let u = params.get('u');
-  let i = params.get('i');
+  let binId = params.get('b');
 
   let poll = null;
   let view = 'loading';
@@ -104,24 +108,25 @@
   function fmtDate(iso){ if(!iso) return ''; const d=new Date(iso+'T00:00:00'); return d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'}); }
   function fmtTime(t){ if(!t) return ''; const [h,m]=t.split(':').map(Number); const ampm=h>=12?'PM':'AM'; const h12=h%12===0?12:h%12; return `${h12}:${String(m).padStart(2,'0')}${ampm}`; }
   function escapeHtml(str){ const d=document.createElement('div'); d.textContent=str||''; return d.innerHTML; }
-  function dataUrl(){ return `${API_BASE}/${u}/${i}`; }
+  function dataUrl(){ return `${API_BASE}/${binId}/latest`; }
 
   async function fetchPoll(){
-    const res = await fetch(dataUrl());
-    if(!res.ok) throw new Error('not found');
-    return await res.json();
+    const res = await fetch(dataUrl(), { headers: { 'X-Master-Key': JSONBIN_KEY } });
+    if(!res.ok) throw new Error('load failed: ' + res.status);
+    const body = await res.json();
+    return body.record;
   }
   async function savePoll(data){
-    const res = await fetch(dataUrl(), {
+    const res = await fetch(`${API_BASE}/${binId}`, {
       method:'PUT',
-      headers:{'Content-Type':'application/json'},
+      headers:{'Content-Type':'application/json', 'X-Master-Key': JSONBIN_KEY},
       body: JSON.stringify(data)
     });
-    if(!res.ok) throw new Error('save failed');
+    if(!res.ok) throw new Error('save failed: ' + res.status);
   }
 
   async function init(){
-    if(u && i){
+    if(binId){
       try{
         poll = await fetchPoll();
         view = 'main';
@@ -214,6 +219,11 @@
   }
 
   async function onCreatePoll(){
+    if(!JSONBIN_KEY || JSONBIN_KEY === 'PASTE_YOUR_JSONBIN_MASTER_KEY_HERE'){
+      error = 'This poll app needs a free jsonbin.io API key pasted into the code first — see the README.';
+      renderBuild();
+      return;
+    }
     syncBuilderFromDom();
     const title = builderTitle.trim();
     const note = builderNote.trim();
@@ -233,20 +243,20 @@
     try{
       const res = await fetch(API_BASE, {
         method:'POST',
-        headers:{'Content-Type':'application/json'},
+        headers:{
+          'Content-Type':'application/json',
+          'X-Master-Key': JSONBIN_KEY,
+          'X-Bin-Name': title.slice(0,60)
+        },
         body: JSON.stringify(pollData)
       });
       if(!res.ok) throw new Error('create failed: ' + res.status);
       const body = await res.json();
-      const uri = body.uri;
-      const parts = uri.split('/').filter(Boolean);
-      const itemId = parts.pop();
-      const userId = parts.pop();
-      u = userId; i = itemId;
+      binId = body.metadata.id;
       poll = pollData;
 
       const url = new URL(window.location.href);
-      url.search = `?u=${encodeURIComponent(u)}&i=${encodeURIComponent(i)}`;
+      url.search = `?b=${encodeURIComponent(binId)}`;
       createdLink = url.toString();
       renderBuild();
     }catch(e){
