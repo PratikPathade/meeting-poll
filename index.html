@@ -91,6 +91,8 @@
   let view = 'loading';
   let activeTab = 'respond';
   let builderSlots = [];
+  let builderTitle = '';
+  let builderNote = '';
   let error = '';
   let myName = localStorage.getItem('poll-my-name') || '';
   let mySelections = new Set();
@@ -176,8 +178,8 @@
       <p class="sub">Add a few candidate times, then create the poll. You'll get a link to send anyone — no login required for them.</p>
       ${error ? `<div class="banner error">${error}</div>` : ''}
       <div class="card">
-        <div class="field"><label>Poll title</label><input type="text" id="poll-title" placeholder="e.g. Q3 planning sync"></div>
-        <div class="field"><label>Note (optional)</label><textarea id="poll-note" placeholder="Location, video call link, agenda..."></textarea></div>
+        <div class="field"><label>Poll title</label><input type="text" id="poll-title" placeholder="e.g. Q3 planning sync" value="${escapeHtml(builderTitle)}"></div>
+        <div class="field"><label>Note (optional)</label><textarea id="poll-note" placeholder="Location, video call link, agenda...">${escapeHtml(builderNote)}</textarea></div>
         <label>Candidate times</label>
         <div id="slots-container">${slotsHtml}</div>
         <button class="add-slot" id="add-slot">+ Add another time option</button>
@@ -185,6 +187,8 @@
       <div class="actions-row"><button class="btn btn-primary" id="create-poll">Create poll</button></div>
     `;
 
+    document.getElementById('poll-title').oninput = (e)=>{ builderTitle = e.target.value; };
+    document.getElementById('poll-note').oninput = (e)=>{ builderNote = e.target.value; };
     document.getElementById('add-slot').onclick = ()=>{ syncBuilderFromDom(); builderSlots.push(newSlot()); renderBuild(); };
     document.getElementById('create-poll').onclick = onCreatePoll;
     app.querySelectorAll('.remove-slot').forEach(btn=>{
@@ -198,6 +202,10 @@
   }
 
   function syncBuilderFromDom(){
+    const titleEl = document.getElementById('poll-title');
+    const noteEl = document.getElementById('poll-note');
+    if(titleEl) builderTitle = titleEl.value;
+    if(noteEl) builderNote = noteEl.value;
     app.querySelectorAll('.slot-row').forEach((row,idx)=>{
       builderSlots[idx].date = row.querySelector('.slot-date').value;
       builderSlots[idx].start = row.querySelector('.slot-start').value;
@@ -207,8 +215,8 @@
 
   async function onCreatePoll(){
     syncBuilderFromDom();
-    const title = document.getElementById('poll-title').value.trim();
-    const note = document.getElementById('poll-note').value.trim();
+    const title = builderTitle.trim();
+    const note = builderNote.trim();
     const validSlots = builderSlots.filter(s=>s.date && s.start);
     if(!title){ error='Give your poll a title.'; renderBuild(); return; }
     if(validSlots.length < 1){ error='Add at least one date and start time.'; renderBuild(); return; }
