@@ -79,19 +79,28 @@
 
 <script>
 (function(){
-  // ---- Config: JSON storage backend ----
-  // Get a free Master Key at https://jsonbin.io (sign up, no card needed),
-  // then paste it below. This key is only used by YOU to create/update polls
-  // in your browser — the people you send the link to never see it and never
-  // need an account of any kind.
-  const JSONBIN_KEY = '$2a$10$ZX6r2z2fp56MgUA6jmKwp.A1kf1yPc3T1vHmEWSxXm3aOYjp5nG6u';
-  const API_BASE = 'https://api.jsonbin.io/v3/b';
+  // ---- Config: GitHub-only backend, no third-party service ----
+  // Poll data lives in a GitHub Issue on your own repo; each response is a
+  // comment on that issue. Reading is public (no login needed by anyone).
+  // Creating a poll / submitting a response needs a token, scoped ONLY to
+  // "Issues: read and write" on this one repo -- see README for how to make
+  // one. That token is visible in this page's source, but with this scope
+  // the worst case is someone posting a stray issue comment; it cannot touch
+  // your site's files or code.
+  const GITHUB_OWNER = 'pratikpathade';
+  const GITHUB_REPO  = 'meeting-poll';
+  const GITHUB_TOKEN = 'github_pat_11AVERLEI0HS80xxXxiCgX_M5INY0AcV46U3wiViHMjLwa9Bud0l4V5cAOgrXsuXRyHQB4FJ6Rka1DjMXj';
+
+  const API_ROOT = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}`;
+  const GH_HEADERS_READ = { 'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' };
+  const GH_HEADERS_WRITE = { ...GH_HEADERS_READ, 'Authorization': `Bearer ${GITHUB_TOKEN}`, 'Content-Type': 'application/json' };
 
   const app = document.getElementById('app');
   const params = new URLSearchParams(window.location.search);
-  let binId = params.get('b');
+  let issueNumber = params.get('issue');
 
-  let poll = null;
+  let poll = null;          // { title, note, slots }
+  let responses = [];       // [{ commentId, name, selections, submittedAt }]
   let view = 'loading';
   let activeTab = 'respond';
   let builderSlots = [];
@@ -108,30 +117,41 @@
   function fmtDate(iso){ if(!iso) return ''; const d=new Date(iso+'T00:00:00'); return d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'}); }
   function fmtTime(t){ if(!t) return ''; const [h,m]=t.split(':').map(Number); const ampm=h>=12?'PM':'AM'; const h12=h%12===0?12:h%12; return `${h12}:${String(m).padStart(2,'0')}${ampm}`; }
   function escapeHtml(str){ const d=document.createElement('div'); d.textContent=str||''; return d.innerHTML; }
-  function dataUrl(){ return `${API_BASE}/${binId}/latest`; }
+  function tokenReady(){ return GITHUB_TOKEN && GITHUB_TOKEN !== 'github_pat_11AVERLEI0HS80xxXxiCgX_M5INY0AcV46U3wiViHMjLwa9Bud0l4V5cAOgrXsuXRyHQB4FJ6Rka1DjMXj'; }
 
-  async function fetchPoll(){
-    const res = await fetch(dataUrl(), { headers: { 'X-Master-Key': JSONBIN_KEY } });
-    if(!res.ok) throw new Error('load failed: ' + res.status);
-    const body = await res.json();
-    return body.record;
-  }
-  async function savePoll(data){
-    const res = await fetch(`${API_BASE}/${binId}`, {
-      method:'PUT',
-      headers:{'Content-Type':'application/json', 'X-Master-Key': JSONBIN_KEY},
-      body: JSON.stringify(data)
+  async function fetchPollAndResponses(number){
+    const issueRes = await fetch(`${API_ROOT}/issues/${number}`, { headers: GH_HEADERS_READ });
+    if(!issueRes.ok) throw new Error('load failed: ' + issueRes.status);
+    const issue = await issueRes.json();
+    let parsed;
+    try{ parsed = JSON.parse(issue.body); }catch(e){ throw new Error('poll data unreadable'); }
+    const pollObj = { title: issue.title, note: parsed.note || '', slots: parsed.slots || [] };
+
+    const commentsRes = await fetch(`${API_ROOT}/issues/${number}/comments?per_page=100`, { headers: GH_HEADERS_READ });
+    if(!commentsRes.ok) throw new Error('load responses failed: ' + commentsRes.status);
+    const comments = await commentsRes.json();
+    const parsedResponses = [];
+    comments.forEach(c=>{
+      try{
+        const r = JSON.parse(c.body);
+        if(r && r.name && Array.isArray(r.selections)){
+          parsedResponses.push({ commentId: c.id, name: r.name, selections: r.selections, submittedAt: r.submittedAt || 0 });
+        }
+      }catch(e){ /* ignore non-poll comments */ }
     });
-    if(!res.ok) throw new Error('save failed: ' + res.status);
+    return { pollObj, parsedResponses };
   }
 
   async function init(){
-    if(binId){
+    if(issueNumber){
       try{
-        poll = await fetchPoll();
+        const { pollObj, parsedResponses } = await fetchPollAndResponses(issueNumber);
+        poll = pollObj;
+        responses = parsedResponses;
         view = 'main';
       }catch(e){
-        error = "Couldn't load that poll — the link may be wrong or the poll may have expired.";
+        console.error(e);
+        error = "Couldn't load that poll — the link may be wrong, or the repo/owner names in the code don't match.";
         view = 'build';
         builderSlots = [newSlot(), newSlot()];
       }
@@ -219,8 +239,8 @@
   }
 
   async function onCreatePoll(){
-    if(!JSONBIN_KEY || JSONBIN_KEY === '$2a$10$ZX6r2z2fp56MgUA6jmKwp.A1kf1yPc3T1vHmEWSxXm3aOYjp5nG6u'){
-      error = 'This poll app needs a free jsonbin.io API key pasted into the code first — see the README.';
+    if(!tokenReady()){
+      error = 'This poll app needs a free GitHub token pasted into the code first — see the README.';
       renderBuild();
       return;
     }
@@ -234,29 +254,28 @@
     const btn = document.getElementById('create-poll');
     btn.disabled = true; btn.textContent = 'Creating…';
 
-    const pollData = {
-      title, note,
-      slots: validSlots.map(s=>({id:s.id, date:s.date, start:s.start, end:s.end})),
-      responses: [],
-      createdAt: Date.now()
-    };
+    const slots = validSlots.map(s=>({id:s.id, date:s.date, start:s.start, end:s.end}));
+
     try{
-      const res = await fetch(API_BASE, {
-        method:'POST',
-        headers:{
-          'Content-Type':'application/json',
-          'X-Master-Key': JSONBIN_KEY,
-          'X-Bin-Name': title.slice(0,60)
-        },
-        body: JSON.stringify(pollData)
+      const res = await fetch(`${API_ROOT}/issues`, {
+        method: 'POST',
+        headers: GH_HEADERS_WRITE,
+        body: JSON.stringify({
+          title: title,
+          body: JSON.stringify({ note, slots })
+        })
       });
-      if(!res.ok) throw new Error('create failed: ' + res.status);
-      const body = await res.json();
-      binId = body.metadata.id;
-      poll = pollData;
+      if(!res.ok){
+        const errBody = await res.text().catch(()=>'');
+        throw new Error('create failed: ' + res.status + (errBody ? ' — ' + errBody.slice(0,150) : ''));
+      }
+      const issue = await res.json();
+      issueNumber = issue.number;
+      poll = { title, note, slots };
+      responses = [];
 
       const url = new URL(window.location.href);
-      url.search = `?b=${encodeURIComponent(binId)}`;
+      url.search = `?issue=${encodeURIComponent(issueNumber)}`;
       createdLink = url.toString();
       renderBuild();
     }catch(e){
@@ -275,7 +294,7 @@
       ${poll.note ? `<p class="sub">${escapeHtml(poll.note)}</p>` : ''}
       <div class="tabs">
         <button class="tab ${activeTab==='respond'?'active':''}" id="tab-respond">Respond</button>
-        <button class="tab ${activeTab==='results'?'active':''}" id="tab-results">Results ${poll.responses.length ? `(${poll.responses.length})` : ''}</button>
+        <button class="tab ${activeTab==='results'?'active':''}" id="tab-results">Results ${responses.length ? `(${responses.length})` : ''}</button>
       </div>
       <div id="tab-body"></div>
       <div class="footer-note">Anyone with this link can respond or view results. Bookmark it to check back on results later.</div>
@@ -283,7 +302,10 @@
     document.getElementById('tab-respond').onclick = ()=>{ activeTab='respond'; render(); };
     document.getElementById('tab-results').onclick = async ()=>{
       activeTab='results';
-      try{ poll = await fetchPoll(); }catch(e){}
+      try{
+        const { pollObj, parsedResponses } = await fetchPollAndResponses(issueNumber);
+        poll = pollObj; responses = parsedResponses;
+      }catch(e){ console.error(e); }
       render();
     };
     if(activeTab === 'respond') renderRespond();
@@ -315,8 +337,17 @@
           <button class="btn btn-ghost" id="edit-response">Edit my response</button>
         </div>
       `;
-      document.getElementById('see-results').onclick = async ()=>{ activeTab='results'; try{poll=await fetchPoll();}catch(e){} render(); };
+      document.getElementById('see-results').onclick = async ()=>{
+        activeTab='results';
+        try{ const r = await fetchPollAndResponses(issueNumber); poll=r.pollObj; responses=r.parsedResponses; }catch(e){}
+        render();
+      };
       document.getElementById('edit-response').onclick = ()=>{ submitted=false; renderRespond(); };
+      return;
+    }
+
+    if(!tokenReady()){
+      body.innerHTML = `<div class="card"><div class="banner error">This poll's page is missing its GitHub token, so responses can't be saved yet. Ask whoever set this up to check the README.</div></div>`;
       return;
     }
 
@@ -336,7 +367,7 @@
     nameInput.oninput = (e)=>{ myName = e.target.value; };
     nameInput.onblur = ()=>{
       if(!myName.trim()) return;
-      const existing = (poll.responses||[]).find(r => r.name.trim().toLowerCase() === myName.trim().toLowerCase());
+      const existing = responses.find(r => r.name.trim().toLowerCase() === myName.trim().toLowerCase());
       if(existing){ mySelections = new Set(existing.selections || []); renderRespond(); }
     };
 
@@ -356,29 +387,57 @@
     error = '';
     submitting = true;
     renderRespond();
+    const name = myName.trim();
+    const selections = Array.from(mySelections);
+    const payload = { name, selections, submittedAt: Date.now() };
+
     try{
-      const fresh = await fetchPoll();
-      const name = myName.trim();
-      const selections = Array.from(mySelections);
-      const idx = (fresh.responses||[]).findIndex(r => r.name.trim().toLowerCase() === name.toLowerCase());
-      if(idx >= 0) fresh.responses[idx] = { name, selections, submittedAt: Date.now() };
-      else fresh.responses = [...(fresh.responses||[]), { name, selections, submittedAt: Date.now() }];
-      await savePoll(fresh);
-      poll = fresh;
+      const commentsRes = await fetch(`${API_ROOT}/issues/${issueNumber}/comments?per_page=100`, { headers: GH_HEADERS_READ });
+      if(!commentsRes.ok) throw new Error('lookup failed: ' + commentsRes.status);
+      const comments = await commentsRes.json();
+      let existingCommentId = null;
+      comments.forEach(c=>{
+        try{
+          const r = JSON.parse(c.body);
+          if(r && r.name && r.name.trim().toLowerCase() === name.toLowerCase()) existingCommentId = c.id;
+        }catch(e){}
+      });
+
+      let res;
+      if(existingCommentId){
+        res = await fetch(`${API_ROOT}/issues/comments/${existingCommentId}`, {
+          method: 'PATCH',
+          headers: GH_HEADERS_WRITE,
+          body: JSON.stringify({ body: JSON.stringify(payload) })
+        });
+      } else {
+        res = await fetch(`${API_ROOT}/issues/${issueNumber}/comments`, {
+          method: 'POST',
+          headers: GH_HEADERS_WRITE,
+          body: JSON.stringify({ body: JSON.stringify(payload) })
+        });
+      }
+      if(!res.ok){
+        const errBody = await res.text().catch(()=>'');
+        throw new Error('save failed: ' + res.status + (errBody ? ' — ' + errBody.slice(0,150) : ''));
+      }
+
+      const r = await fetchPollAndResponses(issueNumber);
+      poll = r.pollObj; responses = r.parsedResponses;
       localStorage.setItem('poll-my-name', name);
       submitting = false;
       submitted = true;
       renderRespond();
     }catch(e){
+      console.error(e);
       submitting = false;
-      error = 'Could not save your response. Please try again.';
+      error = 'Could not save your response (' + (e && e.message ? e.message : 'unknown error') + '). Please try again.';
       renderRespond();
     }
   }
 
   function renderResults(){
     const body = document.getElementById('tab-body');
-    const responses = poll.responses || [];
     if(!responses.length){
       body.innerHTML = `<div class="card"><div class="empty">No responses yet. Share this page's link — replies will show up here automatically.</div></div>`;
       return;
