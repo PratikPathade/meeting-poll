@@ -89,7 +89,7 @@
   // your site's files or code.
   const GITHUB_OWNER = 'pratikpathade';
   const GITHUB_REPO  = 'meeting-poll';
-  const GITHUB_TOKEN = 'github_pat_11AVERLEI0HS80xxXxiCgX_M5INY0AcV46U3wiViHMjLwa9Bud0l4V5cAOgrXsuXRyHQB4FJ6Rka1DjMXj';
+  const GITHUB_TOKEN = 'PASTE_YOUR_GITHUB_TOKEN_HERE';
 
   const API_ROOT = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}`;
   const GH_HEADERS_READ = { 'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' };
@@ -117,7 +117,7 @@
   function fmtDate(iso){ if(!iso) return ''; const d=new Date(iso+'T00:00:00'); return d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'}); }
   function fmtTime(t){ if(!t) return ''; const [h,m]=t.split(':').map(Number); const ampm=h>=12?'PM':'AM'; const h12=h%12===0?12:h%12; return `${h12}:${String(m).padStart(2,'0')}${ampm}`; }
   function escapeHtml(str){ const d=document.createElement('div'); d.textContent=str||''; return d.innerHTML; }
-  function tokenReady(){ return GITHUB_TOKEN && GITHUB_TOKEN !== 'github_pat_11AVERLEI0HS80xxXxiCgX_M5INY0AcV46U3wiViHMjLwa9Bud0l4V5cAOgrXsuXRyHQB4FJ6Rka1DjMXj'; }
+  function tokenReady(){ return typeof GITHUB_TOKEN === 'string' && GITHUB_TOKEN.length > 20 && !GITHUB_TOKEN.startsWith('PASTE_'); }
 
   async function fetchPollAndResponses(number){
     const issueRes = await fetch(`${API_ROOT}/issues/${number}`, { headers: GH_HEADERS_READ });
